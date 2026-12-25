@@ -33,7 +33,7 @@
     "hono": "^4.13.28",
     "imapflow": "^2.12.2",
     "mailparser": "^3.15.12",
-    "mariadb": "^3.5.5",
+    "mariadb": "^3.5.6",
     "nodemailer": "^10.6.7",
     "openid-client": "^6.9.1"
   },
