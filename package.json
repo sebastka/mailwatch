@@ -28,7 +28,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.13",
     "dns-packet": "^5.6.1",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "fflate": "^0.8.4",
     "hono": "^4.13.28",
     "imapflow": "^2.12.2",
