@@ -14,7 +14,7 @@
 #
 # Images are pinned by digest (multi-arch index); Dependabot keeps them up to date.
 
-FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:9c87d2b4817268b104c4afe7102c7b45fc2ee743ec3eeff5dae6a20c7210740b AS build
+FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:cf65ef1d2722d211ae864d7f6fe0a65c831a84c5922ba5ece3b7d5d069378100 AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
@@ -22,12 +22,12 @@ COPY tsconfig.json tsconfig.server.json tsconfig.web.json vite.config.ts ./
 COPY src ./src
 RUN npm run build
 
-FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:9c87d2b4817268b104c4afe7102c7b45fc2ee743ec3eeff5dae6a20c7210740b AS prod-deps
+FROM --platform=$BUILDPLATFORM dhi.io/node:26-alpine-dev@sha256:cf65ef1d2722d211ae864d7f6fe0a65c831a84c5922ba5ece3b7d5d069378100 AS prod-deps
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 
-FROM dhi.io/node:26-alpine@sha256:d92ae99bcfd7913fb3203e847bbd23e6178e265a89d36834061d2a81414c0b96 AS runtime
+FROM dhi.io/node:26-alpine@sha256:e36f8f64279b7b6cb76285f171469001991ddfd370fb1366d024c77b74061cd8 AS runtime
 ARG REVISION=unknown
 LABEL org.opencontainers.image.title="mailwatch" \
       org.opencontainers.image.description="Monitoring dashboard for e-mail DNS and server setup, DMARC and TLS reports, and delivery tests" \
